@@ -1,7 +1,7 @@
-# Flaccid Sails artwork
+# The Flaccid Sails artwork
 
 This repository publishes fixed UI artwork at
-`https://flaccid-sails.github.io/site-assets/v1/assets/`.
+`https://flaccid-sails.github.io/site-assets/v1/`.
 Game artwork belongs to Blizzard Entertainment. The original extraction notes
 are retained alongside the artwork.
 
@@ -11,14 +11,14 @@ manually dispatched. There is no scheduled deployment.
 
 ## Updating artwork
 
-Published versions are immutable. Copy the complete updated `site/public/assets`
-directory from the main site repository into a new version, such as `v2/assets`.
-Do not overwrite or delete old versions: cached app builds may still use them.
+Keep published files immutable. Add new artwork at unused paths in the current
+version so existing URLs remain cached. Use a new version for replacements
+and leave earlier versions available to cached site builds.
 
-After the new version is deployed, change `ARTWORK_BASE_URL` in the main site's
-`.github/workflows/deploy-site.yml` to `https://flaccid-sails.github.io/site-assets/v2/`
-and deploy the main site. Its local artwork must match that version because
-the image service worker uses those files to calculate cache hashes.
+The consumable icons in `v1/icons/consumables/` come from the WoW Forever
+1.60.1.71542 client. They are lossless WebP exports of the 64px icons from
+wow.tools.local. The main site's local preparation step copies them from a
+sibling `site-assets` checkout for preview.
 
-The main repository retains local artwork for development and its icon fallback.
-Talent icons, branding images, application code, and JSON remain with the main site.
+Deploy artwork before deploying a site that uses its version. The site selects
+the artwork base URL in its check and deployment workflows.
